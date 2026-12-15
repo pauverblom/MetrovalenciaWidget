@@ -1,0 +1,1369 @@
+[
+{
+"id": "121",
+"name": "Aeroport",
+"lines": [
+3,
+5
+],
+"lat": 39.492367,
+"lon": -0.474919
+},
+{
+"id": "190",
+"name": "Alacant",
+"lines": [
+10
+],
+"lat": 39.463583,
+"lon": -0.377389
+},
+{
+"id": "14",
+"name": "Alameda",
+"lines": [
+3,
+5,
+7,
+9
+],
+"lat": 39.473156,
+"lon": -0.365317
+},
+{
+"id": "5",
+"name": "Albalat dels Sorells",
+"lines": [
+3
+],
+"lat": 39.545265,
+"lon": -0.348289
+},
+{
+"id": "36",
+"name": "Alberic",
+"lines": [
+1
+],
+"lat": 39.11705,
+"lon": -0.523526
+},
+{
+"id": "10",
+"name": "Alboraia - Palmaret",
+"lines": [
+3,
+9
+],
+"lat": 39.495663,
+"lon": -0.355222
+},
+{
+"id": "9",
+"name": "Alboraia Peris Aragó",
+"lines": [
+3,
+9
+],
+"lat": 39.500763,
+"lon": -0.352328
+},
+{
+"id": "128",
+"name": "Alfauir",
+"lines": [
+6
+],
+"lat": 39.4893,
+"lon": -0.366033
+},
+{
+"id": "43",
+"name": "Alginet",
+"lines": [
+1
+],
+"lat": 39.262939,
+"lon": -0.474886
+},
+{
+"id": "8",
+"name": "Almàssera",
+"lines": [
+3
+],
+"lat": 39.512257,
+"lon": -0.354267
+},
+{
+"id": "192",
+"name": "Amado Granell-Montolivet",
+"lines": [
+10
+],
+"lat": 39.459373,
+"lon": -0.36511
+},
+{
+"id": "23",
+"name": "Amistat",
+"lines": [
+5,
+7
+],
+"lat": 39.470333,
+"lon": -0.35049
+},
+{
+"id": "17",
+"name": "Àngel Guimerà",
+"lines": [
+1,
+2,
+3,
+5,
+9
+],
+"lat": 39.470303,
+"lon": -0.385036
+},
+{
+"id": "105",
+"name": "À Punt",
+"lines": [
+4
+],
+"lat": 39.512203,
+"lon": -0.424749
+},
+{
+"id": "24",
+"name": "Aragó",
+"lines": [
+5,
+7
+],
+"lat": 39.472626,
+"lon": -0.358117
+},
+{
+"id": "42",
+"name": "Ausiàs March",
+"lines": [
+1
+],
+"lat": 39.249557,
+"lon": -0.491977
+},
+{
+"id": "18",
+"name": "Av. del Cid",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.46822,
+"lon": -0.397575
+},
+{
+"id": "22",
+"name": "Ayora",
+"lines": [
+5,
+7
+],
+"lat": 39.467775,
+"lon": -0.343127
+},
+{
+"id": "109",
+"name": "Bailén",
+"lines": [
+7
+],
+"lat": 39.463978,
+"lon": -0.379422
+},
+{
+"id": "70",
+"name": "Benaguasil",
+"lines": [
+2
+],
+"lat": 39.598881,
+"lon": -0.583928
+},
+{
+"id": "97",
+"name": "Benicalap",
+"lines": [
+4
+],
+"lat": 39.490028,
+"lon": -0.390928
+},
+{
+"id": "54",
+"name": "Beniferri",
+"lines": [
+1,
+2
+],
+"lat": 39.491032,
+"lon": -0.399337
+},
+{
+"id": "12",
+"name": "Benimaclet",
+"lines": [
+3,
+4,
+6,
+9
+],
+"lat": 39.484852,
+"lon": -0.362333
+},
+{
+"id": "57",
+"name": "Benimàmet",
+"lines": [
+2
+],
+"lat": 39.501877,
+"lon": -0.419411
+},
+{
+"id": "40",
+"name": "Benimodo",
+"lines": [
+1
+],
+"lat": 39.216293,
+"lon": -0.519619
+},
+{
+"id": "107",
+"name": "Bétera",
+"lines": [
+1
+],
+"lat": 39.590607,
+"lon": -0.457531
+},
+{
+"id": "86",
+"name": "Beteró",
+"lines": [
+4,
+6
+],
+"lat": 39.476593,
+"lon": -0.334203
+},
+{
+"id": "72",
+"name": "Burjassot",
+"lines": [
+1
+],
+"lat": 39.508415,
+"lon": -0.406736
+},
+{
+"id": "73",
+"name": "Burjassot - Godella",
+"lines": [
+1
+],
+"lat": 39.513531,
+"lon": -0.411997
+},
+{
+"id": "84",
+"name": "Cabanyal",
+"lines": [
+4,
+6
+],
+"lat": 39.472855,
+"lon": -0.327583
+},
+{
+"id": "59",
+"name": "Campament",
+"lines": [
+2
+],
+"lat": 39.495846,
+"lon": -0.435323
+},
+{
+"id": "53",
+"name": "Campanar",
+"lines": [
+1,
+2
+],
+"lat": 39.484631,
+"lon": -0.395036
+},
+{
+"id": "103",
+"name": "Campus",
+"lines": [
+4
+],
+"lat": 39.507221,
+"lon": -0.417458
+},
+{
+"id": "56",
+"name": "Cantereria",
+"lines": [
+2
+],
+"lat": 39.50238,
+"lon": -0.412072
+},
+{
+"id": "127",
+"name": "Canyamelar",
+"lines": [
+6
+],
+"lat": 39.466522,
+"lon": -0.327932
+},
+{
+"id": "41",
+"name": "Carlet",
+"lines": [
+1
+],
+"lat": 39.226799,
+"lon": -0.524942
+},
+{
+"id": "35",
+"name": "Castelló",
+"lines": [
+1
+],
+"lat": 39.084007,
+"lon": -0.516014
+},
+{
+"id": "194",
+"name": "Ciutat Arts i Ciències - Justícia",
+"lines": [
+10
+],
+"lat": 39.452592,
+"lon": -0.353216
+},
+{
+"id": "50",
+"name": "Col·legi El Vedat",
+"lines": [
+1
+],
+"lat": 39.423134,
+"lon": -0.460653
+},
+{
+"id": "15",
+"name": "Colón",
+"lines": [
+3,
+5,
+7,
+9
+],
+"lat": 39.470146,
+"lon": -0.370928
+},
+{
+"id": "83",
+"name": "Dr. Lluch",
+"lines": [
+4,
+6
+],
+"lat": 39.469307,
+"lon": -0.328153
+},
+{
+"id": "108",
+"name": "El Clot",
+"lines": [
+2
+],
+"lat": 39.549866,
+"lon": -0.527986
+},
+{
+"id": "55",
+"name": "Empalme",
+"lines": [
+1,
+2,
+4
+],
+"lat": 39.499577,
+"lon": -0.402108
+},
+{
+"id": "65",
+"name": "Entrepins",
+"lines": [
+2
+],
+"lat": 39.543335,
+"lon": -0.513954
+},
+{
+"id": "45",
+"name": "Espioca",
+"lines": [
+1
+],
+"lat": 39.321884,
+"lon": -0.466747
+},
+{
+"id": "130",
+"name": "Estadi Ciutat de València",
+"lines": [
+6
+],
+"lat": 39.494919,
+"lon": -0.365542
+},
+{
+"id": "13",
+"name": "Facultats – Manuel Broseta",
+"lines": [
+3,
+9
+],
+"lat": 39.478004,
+"lon": -0.361906
+},
+{
+"id": "200",
+"name": "Faitanar",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.477619,
+"lon": -0.433183
+},
+{
+"id": "106",
+"name": "Fira València",
+"lines": [
+4
+],
+"lat": 39.50404,
+"lon": -0.425557
+},
+{
+"id": "99",
+"name": "Florista",
+"lines": [
+4
+],
+"lat": 39.494434,
+"lon": -0.396817
+},
+{
+"id": "6",
+"name": "Foios",
+"lines": [
+3
+],
+"lat": 39.537224,
+"lon": -0.353869
+},
+{
+"id": "69",
+"name": "Fondo de Benaguasil",
+"lines": [
+2
+],
+"lat": 39.592724,
+"lon": -0.578081
+},
+{
+"id": "44",
+"name": "Font Almaguer",
+"lines": [
+1
+],
+"lat": 39.289406,
+"lon": -0.464086
+},
+{
+"id": "122",
+"name": "Francesc Cubells",
+"lines": [
+6,
+8
+],
+"lat": 39.463245,
+"lon": -0.333973
+},
+{
+"id": "62",
+"name": "Fuente del Jarro",
+"lines": [
+2
+],
+"lat": 39.511173,
+"lon": -0.464517
+},
+{
+"id": "201",
+"name": "Gallipont - Torre del Virrei",
+"lines": [
+2
+],
+"lat": 39.568665,
+"lon": -0.541917
+},
+{
+"id": "98",
+"name": "Garbí",
+"lines": [
+4
+],
+"lat": 39.49229,
+"lon": -0.394511
+},
+{
+"id": "74",
+"name": "Godella",
+"lines": [
+1
+],
+"lat": 39.519505,
+"lon": -0.414456
+},
+{
+"id": "123",
+"name": "Grau – La Marina",
+"lines": [
+6,
+8
+],
+"lat": 39.4631,
+"lon": -0.329472
+},
+{
+"id": "80",
+"name": "Horta Vella",
+"lines": [
+1
+],
+"lat": 39.581932,
+"lon": -0.443144
+},
+{
+"id": "25",
+"name": "Jesús",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.459202,
+"lon": -0.384542
+},
+{
+"id": "85",
+"name": "La Cadena",
+"lines": [
+4,
+6
+],
+"lat": 39.475204,
+"lon": -0.329375
+},
+{
+"id": "63",
+"name": "La Canyada",
+"lines": [
+2
+],
+"lat": 39.526806,
+"lon": -0.487122
+},
+{
+"id": "88",
+"name": "La Carrasca",
+"lines": [
+4,
+6
+],
+"lat": 39.47966,
+"lon": -0.344825
+},
+{
+"id": "111",
+"name": "La Coma",
+"lines": [
+4
+],
+"lat": 39.521572,
+"lon": -0.431707
+},
+{
+"id": "183",
+"name": "La Cova",
+"lines": [
+9
+],
+"lat": 39.49889,
+"lon": -0.484444
+},
+{
+"id": "101",
+"name": "La Granja",
+"lines": [
+4
+],
+"lat": 39.504032,
+"lon": -0.412478
+},
+{
+"id": "39",
+"name": "L'Alcúdia",
+"lines": [
+1
+],
+"lat": 39.193813,
+"lon": -0.510264
+},
+{
+"id": "2",
+"name": "La Pobla de Farnals",
+"lines": [
+3
+],
+"lat": 39.579418,
+"lon": -0.330436
+},
+{
+"id": "68",
+"name": "La Pobla de Vallbona",
+"lines": [
+2
+],
+"lat": 39.582764,
+"lon": -0.562278
+},
+{
+"id": "184",
+"name": "La Presa",
+"lines": [
+9
+],
+"lat": 39.517223,
+"lon": -0.515833
+},
+{
+"id": "64",
+"name": "La Vallesa",
+"lines": [
+2
+],
+"lat": 39.537842,
+"lon": -0.497978
+},
+{
+"id": "67",
+"name": "L'Eliana",
+"lines": [
+2
+],
+"lat": 39.561832,
+"lon": -0.535919
+},
+{
+"id": "58",
+"name": "Les Carolines - Fira",
+"lines": [
+2
+],
+"lat": 39.498737,
+"lon": -0.425419
+},
+{
+"id": "71",
+"name": "Llíria",
+"lines": [
+2
+],
+"lat": 39.622841,
+"lon": -0.590278
+},
+{
+"id": "114",
+"name": "Ll. Llarga - Terramelar",
+"lines": [
+4
+],
+"lat": 39.509899,
+"lon": -0.430447
+},
+{
+"id": "11",
+"name": "Machado",
+"lines": [
+3,
+9
+],
+"lat": 39.492432,
+"lon": -0.358794
+},
+{
+"id": "119",
+"name": "Manises",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.48959,
+"lon": -0.459065
+},
+{
+"id": "115",
+"name": "Marítim",
+"lines": [
+5,
+6,
+7,
+8
+],
+"lat": 39.464939,
+"lon": -0.338237
+},
+{
+"id": "95",
+"name": "Marxalenes",
+"lines": [
+4
+],
+"lat": 39.487972,
+"lon": -0.383837
+},
+{
+"id": "110",
+"name": "Mas del Rosari",
+"lines": [
+4
+],
+"lat": 39.52496,
+"lon": -0.435825
+},
+{
+"id": "185",
+"name": "Masia de Traver",
+"lines": [
+9
+],
+"lat": 39.538055,
+"lon": -0.546667
+},
+{
+"id": "79",
+"name": "Masies",
+"lines": [
+1
+],
+"lat": 39.566582,
+"lon": -0.405378
+},
+{
+"id": "37",
+"name": "Massalavés",
+"lines": [
+1
+],
+"lat": 39.143806,
+"lon": -0.518761
+},
+{
+"id": "3",
+"name": "Massamagrell",
+"lines": [
+3
+],
+"lat": 39.57056,
+"lon": -0.333033
+},
+{
+"id": "76",
+"name": "Massarrojos",
+"lines": [
+1
+],
+"lat": 39.53661,
+"lon": -0.402878
+},
+{
+"id": "7",
+"name": "Meliana",
+"lines": [
+3
+],
+"lat": 39.52803,
+"lon": -0.351819
+},
+{
+"id": "20",
+"name": "Mislata",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.473824,
+"lon": -0.418306
+},
+{
+"id": "21",
+"name": "Mislata - Almassil",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.476009,
+"lon": -0.424369
+},
+{
+"id": "77",
+"name": "Moncada - Alfara",
+"lines": [
+1
+],
+"lat": 39.54353,
+"lon": -0.388461
+},
+{
+"id": "66",
+"name": "Montesol",
+"lines": [
+2
+],
+"lat": 39.555573,
+"lon": -0.531697
+},
+{
+"id": "38",
+"name": "Montortal",
+"lines": [
+1
+],
+"lat": 39.173798,
+"lon": -0.515886
+},
+{
+"id": "196",
+"name": "Moreres",
+"lines": [
+10
+],
+"lat": 39.45015,
+"lon": -0.338408
+},
+{
+"id": "4",
+"name": "Museros",
+"lines": [
+3
+],
+"lat": 39.561577,
+"lon": -0.340856
+},
+{
+"id": "197",
+"name": "Natzaret",
+"lines": [
+10
+],
+"lat": 39.449889,
+"lon": -0.334674
+},
+{
+"id": "126",
+"name": "Neptú",
+"lines": [
+8
+],
+"lat": 39.463253,
+"lon": -0.325851
+},
+{
+"id": "19",
+"name": "Nou d'Octubre",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.470657,
+"lon": -0.407631
+},
+{
+"id": "195",
+"name": "Oceanogràfic",
+"lines": [
+10
+],
+"lat": 39.452038,
+"lon": -0.347342
+},
+{
+"id": "46",
+"name": "Omet",
+"lines": [
+1
+],
+"lat": 39.353245,
+"lon": -0.473687
+},
+{
+"id": "129",
+"name": "Orriols",
+"lines": [
+6
+],
+"lat": 39.493149,
+"lon": -0.367664
+},
+{
+"id": "31",
+"name": "Paiporta",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.432262,
+"lon": -0.418061
+},
+{
+"id": "100",
+"name": "Palau de Congressos",
+"lines": [
+4
+],
+"lat": 39.497181,
+"lon": -0.400142
+},
+{
+"id": "113",
+"name": "Parc Científic",
+"lines": [
+4
+],
+"lat": 39.515141,
+"lon": -0.422622
+},
+{
+"id": "60",
+"name": "Paterna",
+"lines": [
+2
+],
+"lat": 39.49881,
+"lon": -0.441972
+},
+{
+"id": "26",
+"name": "Patraix",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.456451,
+"lon": -0.390508
+},
+{
+"id": "32",
+"name": "Picanya",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.433121,
+"lon": -0.437158
+},
+{
+"id": "47",
+"name": "Picassent",
+"lines": [
+1
+],
+"lat": 39.363037,
+"lon": -0.464858
+},
+{
+"id": "82",
+"name": "Platja les Arenes",
+"lines": [
+4,
+6
+],
+"lat": 39.468929,
+"lon": -0.325728
+},
+{
+"id": "81",
+"name": "Platja Malva-rosa",
+"lines": [
+4,
+6
+],
+"lat": 39.47369,
+"lon": -0.325728
+},
+{
+"id": "51",
+"name": "Pl. Espanya",
+"lines": [
+1,
+2
+],
+"lat": 39.466202,
+"lon": -0.381633
+},
+{
+"id": "92",
+"name": "Pont de Fusta",
+"lines": [
+4
+],
+"lat": 39.481781,
+"lon": -0.373181
+},
+{
+"id": "117",
+"name": "Quart de Poblet",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.481087,
+"lon": -0.441881
+},
+{
+"id": "193",
+"name": "Quatre Carreres",
+"lines": [
+10
+],
+"lat": 39.452447,
+"lon": -0.360125
+},
+{
+"id": "1",
+"name": "Rafelbunyol",
+"lines": [
+3
+],
+"lat": 39.588524,
+"lon": -0.331058
+},
+{
+"id": "49",
+"name": "Realón",
+"lines": [
+1
+],
+"lat": 39.393906,
+"lon": -0.464014
+},
+{
+"id": "94",
+"name": "Reus",
+"lines": [
+4
+],
+"lat": 39.485966,
+"lon": -0.381707
+},
+{
+"id": "186",
+"name": "Riba-roja de Túria",
+"lines": [
+9
+],
+"lat": 39.543335,
+"lon": -0.559444
+},
+{
+"id": "75",
+"name": "Rocafort",
+"lines": [
+1
+],
+"lat": 39.528709,
+"lon": -0.407578
+},
+{
+"id": "120",
+"name": "Roses",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.492649,
+"lon": -0.467236
+},
+{
+"id": "191",
+"name": "Russafa",
+"lines": [
+10
+],
+"lat": 39.463913,
+"lon": -0.369531
+},
+{
+"id": "27",
+"name": "Safranar",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.454571,
+"lon": -0.398383
+},
+{
+"id": "93",
+"name": "Sagunt",
+"lines": [
+4
+],
+"lat": 39.4865,
+"lon": -0.374972
+},
+{
+"id": "118",
+"name": "Salt de l'Aigua",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.484833,
+"lon": -0.450568
+},
+{
+"id": "61",
+"name": "Santa Rita",
+"lines": [
+2
+],
+"lat": 39.505657,
+"lon": -0.455106
+},
+{
+"id": "28",
+"name": "Sant Isidre",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.451035,
+"lon": -0.402803
+},
+{
+"id": "102",
+"name": "Sant Joan",
+"lines": [
+4
+],
+"lat": 39.505291,
+"lon": -0.416324
+},
+{
+"id": "131",
+"name": "Sant Miquel dels Reis",
+"lines": [
+6
+],
+"lat": 39.497219,
+"lon": -0.368495
+},
+{
+"id": "48",
+"name": "Sant Ramon",
+"lines": [
+1
+],
+"lat": 39.384865,
+"lon": -0.467261
+},
+{
+"id": "78",
+"name": "Seminari - CEU",
+"lines": [
+1
+],
+"lat": 39.549988,
+"lon": -0.389744
+},
+{
+"id": "87",
+"name": "Tarongers – Ernest Lluch",
+"lines": [
+4,
+6
+],
+"lat": 39.478138,
+"lon": -0.339622
+},
+{
+"id": "112",
+"name": "Tomás y Valiente",
+"lines": [
+4
+],
+"lat": 39.519772,
+"lon": -0.425636
+},
+{
+"id": "33",
+"name": "Torrent",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.434647,
+"lon": -0.460986
+},
+{
+"id": "34",
+"name": "Torrent Avinguda",
+"lines": [
+2,
+7
+],
+"lat": 39.431812,
+"lon": -0.472833
+},
+{
+"id": "132",
+"name": "Tossal del Rei",
+"lines": [
+6
+],
+"lat": 39.495953,
+"lon": -0.372537
+},
+{
+"id": "96",
+"name": "Trànsits",
+"lines": [
+4
+],
+"lat": 39.489563,
+"lon": -0.387258
+},
+{
+"id": "91",
+"name": "Trinitat",
+"lines": [
+4,
+6
+],
+"lat": 39.486271,
+"lon": -0.367764
+},
+{
+"id": "52",
+"name": "Túria",
+"lines": [
+1,
+2
+],
+"lat": 39.478867,
+"lon": -0.391206
+},
+{
+"id": "89",
+"name": "Universitat Politècnica",
+"lines": [
+4,
+6
+],
+"lat": 39.481316,
+"lon": -0.3505
+},
+{
+"id": "188",
+"name": "València la Vella",
+"lines": [
+9
+],
+"lat": 39.530483,
+"lon": -0.534207
+},
+{
+"id": "30",
+"name": "València Sud",
+"lines": [
+1,
+2,
+7
+],
+"lat": 39.440811,
+"lon": -0.410647
+},
+{
+"id": "104",
+"name": "Vicent Andrés Estellés",
+"lines": [
+4
+],
+"lat": 39.50856,
+"lon": -0.419884
+},
+{
+"id": "90",
+"name": "Vicente Zaragozá",
+"lines": [
+4,
+6
+],
+"lat": 39.483372,
+"lon": -0.357947
+},
+{
+"id": "16",
+"name": "Xàtiva",
+"lines": [
+3,
+5,
+9
+],
+"lat": 39.467186,
+"lon": -0.377375
+}
+]
