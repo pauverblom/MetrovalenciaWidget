@@ -33,7 +33,7 @@ class MetrovalenciaWidget : AppWidgetProvider() {
 
             WidgetViews.showRows(
                 context, widgetId,
-                stations.map { "${TrainFormat.stopLabel(it, config.destinationsFor(it.id))}: -" },
+                stations.map { TrainFormat.placeholderRow(it, config.destinationsFor(it.id)) },
                 loading = true
             )
 
@@ -43,16 +43,15 @@ class MetrovalenciaWidget : AppWidgetProvider() {
                 return
             }
 
-            MetroApi.fetch(stations.map { it.id }) { results ->
+            val ids = stations.map { it.id }
+            fetchWithDirections(context, ids) { results ->
                 if (results.all { it.isFailure }) {
                     WidgetViews.showError(context, widgetId, errorText(results.first().exceptionOrNull()))
                 } else {
                     val rows = stations.zip(results).map { (station, result) ->
                         result.fold(
-                            onSuccess = {
-                                TrainFormat.stopRow(station, config.destinationsFor(station.id), it, config.showTrainType)
-                            },
-                            onFailure = { "${station.name}: sin datos ahora mismo" }
+                            onSuccess = { TrainFormat.stopRow(station, config.destinationsFor(station.id), it) },
+                            onFailure = { TrainFormat.failedRow(station, config.destinationsFor(station.id)) }
                         )
                     }
                     WidgetViews.showRows(context, widgetId, rows)
@@ -65,22 +64,21 @@ class MetrovalenciaWidget : AppWidgetProvider() {
         fun refreshNearest(context: Context, widgetId: Int, station: Station, distanceMetres: Int, onDone: () -> Unit) {
             WidgetPrefs.setNearest(context, widgetId, station.id, distanceMetres)
             val config = WidgetPrefs.load(context, widgetId)
-            val showType = config?.showTrainType ?: false
             // If the nearest stop is one of the chosen ones, keep its direction filter.
             val destinations = config?.destinationsFor(station.id).orEmpty()
 
             WidgetViews.showRows(
                 context, widgetId,
-                TrainFormat.nearestRows(station, distanceMetres, destinations, emptyList(), showType).take(1),
+                TrainFormat.nearestRows(station, distanceMetres, destinations, null),
                 loading = true
             )
 
-            MetroApi.fetch(listOf(station.id)) { results ->
+            fetchWithDirections(context, listOf(station.id)) { results ->
                 results.single().fold(
                     onSuccess = { trains ->
                         WidgetViews.showRows(
                             context, widgetId,
-                            TrainFormat.nearestRows(station, distanceMetres, destinations, trains, showType)
+                            TrainFormat.nearestRows(station, distanceMetres, destinations, trains)
                         )
                     },
                     onFailure = { WidgetViews.showError(context, widgetId, errorText(it)) }
@@ -98,6 +96,15 @@ class MetrovalenciaWidget : AppWidgetProvider() {
             } else {
                 refreshStops(context, widgetId, onDone)
             }
+        }
+
+        /** Fetches [ids] and fills in where trains go when FGV leaves it out (see [Directions]). */
+        private fun fetchWithDirections(
+            context: Context,
+            ids: List<String>,
+            onDone: (List<Result<List<Train>>>) -> Unit
+        ) {
+            MetroApi.fetch(ids) { results -> Directions.resolve(context, ids, results, onDone) }
         }
 
         fun vibrate(context: Context) {

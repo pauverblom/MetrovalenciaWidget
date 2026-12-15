@@ -17,7 +17,9 @@ data class Train(
     val destino: String?,
     val seconds: Int?,
     /** What FGV calls capacity; meant as occupancy, but it currently only reports 397 or 506. */
-    val capacity: Int?
+    val capacity: Int?,
+    /** FGV's number for the train's run; the same at every stop it calls at, so it can be followed along the line. */
+    val vehicle: Int? = null
 )
 
 /** Response of FGV's own app API: https://www.fgv.es/fgv/app/es/api/v1/V/horarios-prevision-3/{id} */
@@ -28,7 +30,7 @@ data class FgvPrevisiones(val previsiones: List<FgvLinea>?)
 data class FgvLinea(val line: Int?, val trains: List<FgvTrain>?)
 
 @JsonClass(generateAdapter = true)
-data class FgvTrain(val destino: String?, val seconds: Int?, val capacity: Int?)
+data class FgvTrain(val destino: String?, val seconds: Int?, val capacity: Int?, val vehicle: Int?)
 
 /** Response of the community mirror: https://metroapi.alexbadi.es/prevision/{id}/parse */
 @JsonClass(generateAdapter = true)
@@ -47,7 +49,7 @@ object MetroApi {
         url = { id -> "https://www.fgv.es/fgv/app/es/api/v1/V/horarios-prevision-3/$id" },
         parse = { json ->
             fgvAdapter.fromJson(json)?.previsiones.orEmpty().flatMap { linea ->
-                linea.trains.orEmpty().map { Train(linea.line, it.destino, it.seconds, it.capacity) }
+                linea.trains.orEmpty().map { Train(linea.line, it.destino, it.seconds, it.capacity, it.vehicle) }
             }
         }
     )
@@ -84,8 +86,9 @@ object MetroApi {
     /**
      * Fetches the upcoming trains of every station in parallel, soonest first.
      * [onDone] runs once, on a background thread, with one result per station in the same order.
+     * A [quick] fetch asks FGV once, without retries or the fallback, so it takes at most 3 s.
      */
-    fun fetch(stationIds: List<String>, onDone: (List<Result<List<Train>>>) -> Unit) {
+    fun fetch(stationIds: List<String>, quick: Boolean = false, onDone: (List<Result<List<Train>>>) -> Unit) {
         if (stationIds.isEmpty()) {
             onDone(emptyList())
             return
@@ -95,15 +98,20 @@ object MetroApi {
         val pending = AtomicInteger(stationIds.size)
 
         stationIds.forEachIndexed { index, id ->
-            fetchStation(id, 0) { result ->
+            fetchStation(id, 0, if (quick) 1 else sources.size) { result ->
                 results[index] = result
                 if (pending.decrementAndGet() == 0) onDone(results.map { it!! })
             }
         }
     }
 
-    /** Tries [sources] from [sourceIndex] on, moving to the next one when a request fails. */
-    private fun fetchStation(stationId: String, sourceIndex: Int, onDone: (Result<List<Train>>) -> Unit) {
+    /** Tries the first [sourceCount] [sources] from [sourceIndex] on, moving to the next one when a request fails. */
+    private fun fetchStation(
+        stationId: String,
+        sourceIndex: Int,
+        sourceCount: Int,
+        onDone: (Result<List<Train>>) -> Unit
+    ) {
         val source = sources[sourceIndex]
         val request = Request.Builder()
             .url(source.url(stationId))
@@ -111,7 +119,7 @@ object MetroApi {
             .build()
 
         fun fail(e: Throwable) {
-            if (sourceIndex + 1 < sources.size) fetchStation(stationId, sourceIndex + 1, onDone)
+            if (sourceIndex + 1 < sourceCount) fetchStation(stationId, sourceIndex + 1, sourceCount, onDone)
             else onDone(Result.failure(e))
         }
 

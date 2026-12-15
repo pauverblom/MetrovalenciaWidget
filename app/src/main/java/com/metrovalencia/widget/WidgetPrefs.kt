@@ -1,11 +1,12 @@
 package com.metrovalencia.widget
 
 import android.content.Context
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.Types
 
 /** What the user chose for one widget in its configuration screen. */
 data class WidgetConfig(
     val stationIds: List<String>,
-    val showTrainType: Boolean,
     /** Per station id, the destinations to show; a station missing here shows every train. */
     val destinations: Map<String, Set<String>> = emptyMap()
 ) {
@@ -23,7 +24,6 @@ object WidgetPrefs {
         val ids = prefs.getString("stations_$widgetId", null) ?: return null
         return WidgetConfig(
             stationIds = ids.split(',').filter { it.isNotBlank() },
-            showTrainType = prefs.getBoolean("type_$widgetId", false),
             destinations = decodeDestinations(prefs.getString("dest_$widgetId", null))
         )
     }
@@ -31,7 +31,6 @@ object WidgetPrefs {
     fun save(context: Context, widgetId: Int, config: WidgetConfig) {
         prefs(context).edit()
             .putString("stations_$widgetId", config.stationIds.joinToString(","))
-            .putBoolean("type_$widgetId", config.showTrainType)
             .putString("dest_$widgetId", encodeDestinations(config.destinations))
             .apply()
     }
@@ -73,12 +72,20 @@ object WidgetPrefs {
     }
 
     /** Last rows drawn, so a resize or rotation can redraw them without a new request. */
-    fun lastRows(context: Context, widgetId: Int): List<String>? =
-        prefs(context).getString("rows_$widgetId", null)?.split('\n')
-
-    fun setLastRows(context: Context, widgetId: Int, rows: List<String>) {
-        prefs(context).edit().putString("rows_$widgetId", rows.joinToString("\n")).apply()
+    fun lastRows(context: Context, widgetId: Int): List<WidgetRow>? {
+        val json = prefs(context).getString("table_$widgetId", null) ?: return null
+        return runCatching { rowsAdapter.fromJson(json) }.getOrNull()
     }
+
+    fun setLastRows(context: Context, widgetId: Int, rows: List<WidgetRow>) {
+        prefs(context).edit()
+            .putString("table_$widgetId", rowsAdapter.toJson(rows))
+            .remove("rows_$widgetId") // plain-text rows saved by version 2.0
+            .apply()
+    }
+
+    private val rowsAdapter = Moshi.Builder().build()
+        .adapter<List<WidgetRow>>(Types.newParameterizedType(List::class.java, WidgetRow::class.java))
 
     fun delete(context: Context, widgetId: Int) {
         val prefs = prefs(context)
