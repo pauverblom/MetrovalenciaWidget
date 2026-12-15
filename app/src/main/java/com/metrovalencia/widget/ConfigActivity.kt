@@ -19,7 +19,6 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ListView
-import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import java.text.Normalizer
@@ -92,9 +91,6 @@ class ConfigActivity : Activity() {
             }
         })
 
-        val showTypeSwitch = findViewById<Switch>(R.id.showTypeSwitch)
-        showTypeSwitch.isChecked = existing?.showTrainType ?: false
-
         locationButton = findViewById(R.id.locationButton)
         locationButton.setOnClickListener {
             requestPermissions(
@@ -109,16 +105,16 @@ class ConfigActivity : Activity() {
                 Toast.makeText(this, "Elige al menos una parada", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            save(showTypeSwitch.isChecked)
+            save()
         }
 
         updateSelectedText()
     }
 
-    private fun save(showTrainType: Boolean) {
+    private fun save() {
         WidgetPrefs.save(
             this, widgetId,
-            WidgetConfig(selected.toList(), showTrainType, destinations.filterKeys { it in selected })
+            WidgetConfig(selected.toList(), destinations.filterKeys { it in selected })
         )
 
         // First fetch for the new settings, handled by the widget's own receiver.

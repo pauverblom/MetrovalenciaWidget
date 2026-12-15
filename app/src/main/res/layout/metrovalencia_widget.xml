@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row per stop: name, then the next two trains, each with its line badge. Buttons stacked on the right. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -6,53 +8,69 @@
     android:hapticFeedbackEnabled="true"
     android:theme="@style/Theme.MetrovalenciaWidget.AppWidgetContainer">
 
-    <!-- Refresh button; the spinner takes its place while loading. -->
-    <FrameLayout
-        android:id="@+id/leftBox"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="6dp">
-
-        <ImageButton
-            android:id="@+id/button"
-            style="?android:attr/borderlessButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/contentDescription"
-            android:src="@android:drawable/stat_notify_sync" />
-
-        <ProgressBar
-            android:id="@+id/progressBar2"
-            style="@android:style/Widget.Material.Light.ProgressBar"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:layout_gravity="center"
-            android:visibility="invisible" />
-    </FrameLayout>
-
-    <!-- Nearest stop -->
-    <ImageButton
-        android:id="@+id/locateButton"
-        style="?android:attr/borderlessButtonStyle"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+    <LinearLayout
+        android:id="@+id/buttons"
+        android:layout_width="44dp"
+        android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
-        android:layout_marginEnd="6dp"
-        android:contentDescription="@string/locateDescription"
-        android:src="@android:drawable/ic_menu_mylocation"
-        android:tint="@color/white" />
+        android:layout_marginEnd="4dp"
+        android:orientation="vertical">
+
+        <!-- Refresh button; the spinner takes its place while loading. -->
+        <FrameLayout
+            android:layout_width="44dp"
+            android:layout_height="44dp">
+
+            <ImageButton
+                android:id="@+id/button"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/contentDescription"
+                android:src="@android:drawable/stat_notify_sync" />
+
+            <ProgressBar
+                android:id="@+id/progressBar2"
+                style="@android:style/Widget.Material.Light.ProgressBar"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:visibility="invisible" />
+        </FrameLayout>
+
+        <!-- Nearest stop -->
+        <ImageButton
+            android:id="@+id/locateButton"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="@string/locateDescription"
+            android:src="@android:drawable/ic_menu_mylocation"
+            android:tint="@color/white" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/divider"
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="14dp"
+        android:layout_marginEnd="4dp"
+        android:layout_toStartOf="@id/buttons"
+        android:background="#33FFFFFF" />
 
     <TextView
         android:id="@+id/errorTextView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginStart="14dp"
         android:layout_marginTop="12dp"
+        android:layout_marginEnd="10dp"
         android:layout_marginBottom="12dp"
-        android:layout_toStartOf="@id/locateButton"
-        android:layout_toEndOf="@id/leftBox"
-        android:autoSizeMinTextSize="1sp"
+        android:layout_toStartOf="@id/divider"
+        android:autoSizeMaxTextSize="20sp"
+        android:autoSizeMinTextSize="8sp"
         android:autoSizeTextType="uniform"
         android:gravity="center"
         android:textColor="@color/white"
@@ -62,59 +80,225 @@
         android:id="@+id/rows"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
-        android:layout_toStartOf="@id/locateButton"
-        android:layout_toEndOf="@id/leftBox"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_toStartOf="@id/divider"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/textView"
+        <LinearLayout
+            android:id="@+id/row1"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:autoSizeMinTextSize="1sp"
-            android:autoSizeTextType="uniform"
             android:gravity="center_vertical"
-            android:maxLines="1"
-            android:text="Xàtiva: -"
-            android:textColor="@color/white" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/textView2"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:autoSizeMinTextSize="1sp"
-            android:autoSizeTextType="uniform"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:text="Colón: -"
-            android:textColor="@color/white" />
+            <TextView
+                android:id="@+id/name1"
+                style="@style/WidgetRowText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end" />
 
-        <TextView
-            android:id="@+id/textView3"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:autoSizeMinTextSize="1sp"
-            android:autoSizeTextType="uniform"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:text="Benimaclet: -"
-            android:textColor="@color/white" />
+            <!-- Each train: its line badge right next to its minutes, in a fixed-width column so rows line up. -->
+            <LinearLayout
+                android:id="@+id/cellA1"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/textView4"
+                <TextView
+                    android:id="@+id/badgeA1"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeA1"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cellB1"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeB1"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeB1"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/row2"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:autoSizeMinTextSize="1sp"
-            android:autoSizeTextType="uniform"
             android:gravity="center_vertical"
-            android:maxLines="1"
-            android:text="À. Guimerà: -"
-            android:textColor="@color/white" />
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/name2"
+                style="@style/WidgetRowText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end" />
+
+            <!-- Each train: its line badge right next to its minutes, in a fixed-width column so rows line up. -->
+            <LinearLayout
+                android:id="@+id/cellA2"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeA2"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeA2"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cellB2"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeB2"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeB2"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/row3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/name3"
+                style="@style/WidgetRowText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end" />
+
+            <!-- Each train: its line badge right next to its minutes, in a fixed-width column so rows line up. -->
+            <LinearLayout
+                android:id="@+id/cellA3"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeA3"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeA3"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cellB3"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeB3"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeB3"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/row4"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/name4"
+                style="@style/WidgetRowText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end" />
+
+            <!-- Each train: its line badge right next to its minutes, in a fixed-width column so rows line up. -->
+            <LinearLayout
+                android:id="@+id/cellA4"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeA4"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeA4"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cellB4"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/badgeB4"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeB4"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+        </LinearLayout>
 
     </LinearLayout>
 

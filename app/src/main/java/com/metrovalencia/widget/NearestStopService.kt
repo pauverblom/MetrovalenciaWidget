@@ -36,7 +36,7 @@ class NearestStopService : Service() {
             return START_NOT_STICKY
         }
 
-        WidgetViews.showRows(this, widgetId, listOf("📍 Buscando ubicación…"), loading = true)
+        WidgetViews.showRows(this, widgetId, listOf(WidgetRow("📍 Buscando ubicación…")), loading = true)
 
         locate { location, error ->
             if (location == null) {
