@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.metrovalencia.widget.ConfigActivity"
     android:description="@string/app_widget_description"
     android:initialKeyguardLayout="@layout/metrovalencia_widget"
     android:initialLayout="@layout/metrovalencia_widget"
     android:minWidth="110dp"
     android:minHeight="40dp"
     android:previewLayout="@layout/metrovalencia_widget"
-    android:resizeMode="horizontal"
-    android:targetCellWidth="2"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />
