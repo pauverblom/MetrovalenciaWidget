@@ -16,12 +16,17 @@ class MetrovalenciaWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_REFRESH = "com.metrovalencia.widget.REFRESH"
 
+        /** A tap on a row: shows that stop on its own, or goes back if it already is. */
+        const val ACTION_EXPAND = "com.metrovalencia.widget.EXPAND"
+        const val EXTRA_STATION = "station"
+
         /** Set on refreshes the user didn't tap for (e.g. right after saving the configuration). */
         const val EXTRA_SILENT = "silent"
 
         /** Shows the stops chosen in the configuration screen and fetches their times. */
         fun refreshStops(context: Context, widgetId: Int, onDone: () -> Unit) {
             WidgetPrefs.clearNearest(context, widgetId)
+            WidgetPrefs.setExpanded(context, widgetId, null)
 
             val config = WidgetPrefs.load(context, widgetId)
             val stations = config?.stationIds.orEmpty().mapNotNull { Stations.byId(context, it) }
@@ -63,6 +68,7 @@ class MetrovalenciaWidget : AppWidgetProvider() {
         /** Shows the next trains of [station], the stop closest to the user. */
         fun refreshNearest(context: Context, widgetId: Int, station: Station, distanceMetres: Int, onDone: () -> Unit) {
             WidgetPrefs.setNearest(context, widgetId, station.id, distanceMetres)
+            WidgetPrefs.setExpanded(context, widgetId, null)
             val config = WidgetPrefs.load(context, widgetId)
             // If the nearest stop is one of the chosen ones, keep its direction filter.
             val destinations = config?.destinationsFor(station.id).orEmpty()
@@ -87,8 +93,31 @@ class MetrovalenciaWidget : AppWidgetProvider() {
             }
         }
 
+        /** Shows [station] on its own, with every train FGV sends for it. */
+        fun refreshExpanded(context: Context, widgetId: Int, station: Station, onDone: () -> Unit) {
+            WidgetPrefs.setExpanded(context, widgetId, station.id)
+            val destinations = WidgetPrefs.load(context, widgetId)?.destinationsFor(station.id).orEmpty()
+
+            WidgetViews.showRows(context, widgetId, TrainFormat.expandedRows(station, destinations, null), loading = true)
+
+            fetchWithDirections(context, listOf(station.id)) { results ->
+                results.single().fold(
+                    onSuccess = { trains ->
+                        WidgetViews.showRows(context, widgetId, TrainFormat.expandedRows(station, destinations, trains))
+                    },
+                    onFailure = { WidgetViews.showError(context, widgetId, errorText(it)) }
+                )
+                onDone()
+            }
+        }
+
         /** Refreshes whatever the widget is showing now, without asking for the location again. */
         fun refreshCurrent(context: Context, widgetId: Int, onDone: () -> Unit) {
+            val expanded = WidgetPrefs.expanded(context, widgetId)?.let { Stations.byId(context, it) }
+            if (expanded != null) {
+                refreshExpanded(context, widgetId, expanded, onDone)
+                return
+            }
             val nearest = WidgetPrefs.nearest(context, widgetId)
             val station = nearest?.let { Stations.byId(context, it.first) }
             if (nearest != null && station != null) {
@@ -158,6 +187,21 @@ class MetrovalenciaWidget : AppWidgetProvider() {
             // Keep the receiver alive until the network calls come back.
             val pendingResult = goAsync()
             refreshStops(context, widgetId) { pendingResult.finish() }
+        }
+
+        if (intent.action == ACTION_EXPAND) {
+            val widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+            val station = intent.getStringExtra(EXTRA_STATION)?.let { Stations.byId(context, it) }
+            if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID || station == null) return
+
+            vibrate(context)
+            val pendingResult = goAsync()
+            // A tap in the expanded view goes back to the chosen stops.
+            if (WidgetPrefs.expanded(context, widgetId) != null) {
+                refreshStops(context, widgetId) { pendingResult.finish() }
+            } else {
+                refreshExpanded(context, widgetId, station) { pendingResult.finish() }
+            }
         }
     }
 

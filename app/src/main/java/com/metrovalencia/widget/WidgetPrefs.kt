@@ -71,6 +71,14 @@ object WidgetPrefs {
             .apply()
     }
 
+    /** The stop shown on its own after a tap on its row; null when the widget shows its usual rows. */
+    fun expanded(context: Context, widgetId: Int): String? =
+        prefs(context).getString("expanded_$widgetId", null)
+
+    fun setExpanded(context: Context, widgetId: Int, stationId: String?) {
+        prefs(context).edit().putString("expanded_$widgetId", stationId).apply()
+    }
+
     /** Last rows drawn, so a resize or rotation can redraw them without a new request. */
     fun lastRows(context: Context, widgetId: Int): List<WidgetRow>? {
         val json = prefs(context).getString("table_$widgetId", null) ?: return null
