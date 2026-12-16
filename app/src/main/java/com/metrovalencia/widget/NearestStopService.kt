@@ -36,10 +36,14 @@ class NearestStopService : Service() {
             return START_NOT_STICKY
         }
 
+        val request = WidgetPrefs.startRequest(widgetId)
         WidgetViews.showRows(this, widgetId, listOf(WidgetRow("📍 Buscando ubicación…")), loading = true)
 
         locate { location, error ->
-            if (location == null) {
+            if (!WidgetPrefs.isLatest(widgetId, request)) {
+                // The user tapped something else while waiting for the location.
+                stopSelf(startId)
+            } else if (location == null) {
                 WidgetViews.showError(this, widgetId, error ?: "No se pudo obtener la ubicación")
                 stopSelf(startId)
             } else {

@@ -4,6 +4,8 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkInfo
 import android.os.Bundle
 import android.os.PowerManager
 import android.os.VibrationAttributes
@@ -25,6 +27,7 @@ class MetrovalenciaWidget : AppWidgetProvider() {
 
         /** Shows the stops chosen in the configuration screen and fetches their times. */
         fun refreshStops(context: Context, widgetId: Int, onDone: () -> Unit) {
+            val request = WidgetPrefs.startRequest(widgetId)
             WidgetPrefs.clearNearest(context, widgetId)
             WidgetPrefs.setExpanded(context, widgetId, null)
 
@@ -50,8 +53,10 @@ class MetrovalenciaWidget : AppWidgetProvider() {
 
             val ids = stations.map { it.id }
             fetchWithDirections(context, ids) { results ->
-                if (results.all { it.isFailure }) {
-                    WidgetViews.showError(context, widgetId, errorText(results.first().exceptionOrNull()))
+                if (!WidgetPrefs.isLatest(widgetId, request)) {
+                    // Something else took over the widget while this was loading.
+                } else if (results.all { it.isFailure }) {
+                    WidgetViews.showError(context, widgetId, errorText(context, results.first().exceptionOrNull()))
                 } else {
                     val rows = stations.zip(results).map { (station, result) ->
                         result.fold(
@@ -67,6 +72,7 @@ class MetrovalenciaWidget : AppWidgetProvider() {
 
         /** Shows the next trains of [station], the stop closest to the user. */
         fun refreshNearest(context: Context, widgetId: Int, station: Station, distanceMetres: Int, onDone: () -> Unit) {
+            val request = WidgetPrefs.startRequest(widgetId)
             WidgetPrefs.setNearest(context, widgetId, station.id, distanceMetres)
             WidgetPrefs.setExpanded(context, widgetId, null)
             val config = WidgetPrefs.load(context, widgetId)
@@ -80,33 +86,38 @@ class MetrovalenciaWidget : AppWidgetProvider() {
             )
 
             fetchWithDirections(context, listOf(station.id)) { results ->
-                results.single().fold(
-                    onSuccess = { trains ->
-                        WidgetViews.showRows(
-                            context, widgetId,
-                            TrainFormat.nearestRows(station, distanceMetres, destinations, trains)
-                        )
-                    },
-                    onFailure = { WidgetViews.showError(context, widgetId, errorText(it)) }
-                )
+                if (WidgetPrefs.isLatest(widgetId, request)) {
+                    results.single().fold(
+                        onSuccess = { trains ->
+                            WidgetViews.showRows(
+                                context, widgetId,
+                                TrainFormat.nearestRows(station, distanceMetres, destinations, trains)
+                            )
+                        },
+                        onFailure = { WidgetViews.showError(context, widgetId, errorText(context, it)) }
+                    )
+                }
                 onDone()
             }
         }
 
         /** Shows [station] on its own, with every train FGV sends for it. */
         fun refreshExpanded(context: Context, widgetId: Int, station: Station, onDone: () -> Unit) {
+            val request = WidgetPrefs.startRequest(widgetId)
             WidgetPrefs.setExpanded(context, widgetId, station.id)
             val destinations = WidgetPrefs.load(context, widgetId)?.destinationsFor(station.id).orEmpty()
 
             WidgetViews.showRows(context, widgetId, TrainFormat.expandedRows(station, destinations, null), loading = true)
 
             fetchWithDirections(context, listOf(station.id)) { results ->
-                results.single().fold(
-                    onSuccess = { trains ->
-                        WidgetViews.showRows(context, widgetId, TrainFormat.expandedRows(station, destinations, trains))
-                    },
-                    onFailure = { WidgetViews.showError(context, widgetId, errorText(it)) }
-                )
+                if (WidgetPrefs.isLatest(widgetId, request)) {
+                    results.single().fold(
+                        onSuccess = { trains ->
+                            WidgetViews.showRows(context, widgetId, TrainFormat.expandedRows(station, destinations, trains))
+                        },
+                        onFailure = { WidgetViews.showError(context, widgetId, errorText(context, it)) }
+                    )
+                }
                 onDone()
             }
         }
@@ -153,10 +164,32 @@ class MetrovalenciaWidget : AppWidgetProvider() {
             return powerManager.isPowerSaveMode && !powerManager.isIgnoringBatteryOptimizations(context.packageName)
         }
 
-        private fun errorText(e: Throwable?): String = when (e) {
+        private fun errorText(context: Context, e: Throwable?): String = when (e) {
             is java.io.InterruptedIOException -> "El servidor tarda en responder. Vuelve a intentarlo"
-            is java.net.UnknownHostException, is java.net.ConnectException -> "Sin conexión a internet"
+            is java.net.UnknownHostException, is java.net.ConnectException ->
+                if (backgroundDataBlocked(context)) {
+                    "Android bloquea los datos del widget en segundo plano. Actívalos en Ajustes › Apps › " +
+                        "Metrovalencia Widget › Datos móviles"
+                } else {
+                    "Sin conexión a internet"
+                }
             else -> e?.message ?: "No se pudieron cargar los horarios"
+        }
+
+        /**
+         * True when Android is cutting this app off from the network while it isn't on screen, as
+         * a widget never is: Data Saver without "unrestricted data" for the app, or the app's own
+         * "background data" switch turned off. Requests then fail exactly as if there were no
+         * connection.
+         */
+        private fun backgroundDataBlocked(context: Context): Boolean {
+            val connectivity = context.getSystemService(ConnectivityManager::class.java)
+            if (connectivity.restrictBackgroundStatus == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED) {
+                return true
+            }
+            // getActiveNetworkInfo is the one call that reports the network as blocked for this app.
+            @Suppress("DEPRECATION")
+            return connectivity.activeNetworkInfo?.detailedState == NetworkInfo.DetailedState.BLOCKED
         }
     }
 
