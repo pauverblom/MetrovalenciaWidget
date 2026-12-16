@@ -12,8 +12,8 @@ android {
         applicationId = "com.metrovalencia.widget"
         minSdk = 34
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 5
+        versionName = "2.3"
     }
 
     buildTypes {

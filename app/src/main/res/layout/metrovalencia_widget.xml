@@ -139,6 +139,48 @@
                     android:layout_marginStart="4dp"
                     android:fontFeatureSettings="tnum" />
             </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellC1"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeC1"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeC1"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellD1"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeD1"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeD1"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/row2"
@@ -188,6 +230,48 @@
 
                 <TextView
                     android:id="@+id/timeB2"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellC2"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeC2"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeC2"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellD2"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeD2"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeD2"
                     style="@style/WidgetRowText"
                     android:layout_marginStart="4dp"
                     android:fontFeatureSettings="tnum" />
@@ -245,6 +329,48 @@
                     android:layout_marginStart="4dp"
                     android:fontFeatureSettings="tnum" />
             </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellC3"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeC3"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeC3"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellD3"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeD3"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeD3"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/row4"
@@ -294,6 +420,48 @@
 
                 <TextView
                     android:id="@+id/timeB4"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellC4"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeC4"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeC4"
+                    style="@style/WidgetRowText"
+                    android:layout_marginStart="4dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <!-- Extra columns, only in a stop's expanded view. -->
+            <LinearLayout
+                android:id="@+id/cellD4"
+                android:layout_width="58dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/badgeD4"
+                    style="@style/WidgetLineBadge" />
+
+                <TextView
+                    android:id="@+id/timeD4"
                     style="@style/WidgetRowText"
                     android:layout_marginStart="4dp"
                     android:fontFeatureSettings="tnum" />

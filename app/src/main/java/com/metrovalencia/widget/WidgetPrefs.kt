@@ -1,6 +1,7 @@
 package com.metrovalencia.widget
 
 import android.content.Context
+import java.util.concurrent.ConcurrentHashMap
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
 
@@ -69,6 +70,24 @@ object WidgetPrefs {
             .remove("nearest_$widgetId")
             .remove("nearest_dist_$widgetId")
             .apply()
+    }
+
+    private val latestRequest = ConcurrentHashMap<Int, Long>()
+
+    /**
+     * Marks the start of a new load for the widget and returns its number. A load that is no
+     * longer the latest (the user tapped a stop, ⟳ or 📍 meanwhile) must not draw its result.
+     */
+    fun startRequest(widgetId: Int): Long = latestRequest.merge(widgetId, 1L, Long::plus)!!
+
+    fun isLatest(widgetId: Int, request: Long): Boolean = latestRequest[widgetId] == request
+
+    /** The stop shown on its own after a tap on its row; null when the widget shows its usual rows. */
+    fun expanded(context: Context, widgetId: Int): String? =
+        prefs(context).getString("expanded_$widgetId", null)
+
+    fun setExpanded(context: Context, widgetId: Int, stationId: String?) {
+        prefs(context).edit().putString("expanded_$widgetId", stationId).apply()
     }
 
     /** Last rows drawn, so a resize or rotation can redraw them without a new request. */
